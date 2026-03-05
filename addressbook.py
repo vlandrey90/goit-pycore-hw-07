@@ -68,8 +68,8 @@ class Birthday(Field):
     @value.setter
     def value(self, value):
         try:
-            date = datetime.strptime(value,Birthday.date_format)
-            if date > datetime.today():
+            date = datetime.strptime(value,Birthday.date_format).date()
+            if date > datetime.today().date():
                 raise BirthdayValidationException("Date of birth in the future. Please enter a valid date.")        
             self._value = date  
         except ValueError:

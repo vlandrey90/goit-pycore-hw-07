@@ -1,4 +1,3 @@
-import sys
 from functools import wraps
 from typing import Callable
 from addressbook import AddressBook, Record, NameValidationException, PhoneValidationException, BirthdayValidationException
@@ -26,7 +25,7 @@ def input_error(func: Callable) -> Callable:
 
         except IndexError as e:
             # missing name for phone command (args[0])
-            if func.__name__ == "show_phone":
+            if func.__name__ in ("show_phone", "show_birthday"):
                 return "Enter user name."
             return "Enter the argument for the command."
 
